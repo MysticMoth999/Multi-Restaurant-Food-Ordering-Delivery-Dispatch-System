@@ -14,7 +14,7 @@
 - [TRUY-VET.md](TRUY-VET.md) — bảng FR/NFR → giao diện → backend → CSDL → test → ca kiểm thử TC.
 - [../backend/docs/TEST-RESULTS.md](../backend/docs/TEST-RESULTS.md) — kết quả test và coverage backend.
 - [../database/docs/TEST-RESULTS.md](../database/docs/TEST-RESULTS.md) — kết quả đo NFR-01, NFR-02, NFR-06 trên MySQL (số liệu gốc: `NFR-0x-results.json` cùng thư mục).
-- [../tests/README.md](../tests/README.md) — kế hoạch nghiệm thu của M4 (TC-01 đến TC-13, Playwright, NFR-05).
+- [../tests/README.md](../tests/README.md) — bộ kiểm thử nghiệm thu: test API (TC-07, TC-10), Playwright E2E, đo NFR-05; kết quả ở `tests/results/`.
 - Kết quả CI mỗi Pull Request: tab **Actions** trên GitHub.
 
 ## Thiết kế theo phần

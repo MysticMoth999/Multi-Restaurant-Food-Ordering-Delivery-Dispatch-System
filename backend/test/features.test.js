@@ -280,3 +280,72 @@ test("Map config: Google Maps key only when configured, otherwise OpenStreetMap"
   assert.deepEqual(await config(plain), { provider: "openstreetmap", googleMapsApiKey: null });
   assert.deepEqual(await config(google), { provider: "google", googleMapsApiKey: "test-browser-key" });
 });
+test("Restaurant search matches restaurant name or the name of a dish on sale", async t => {
+  const s = await fixture();
+  const http = await serve(s);
+  t.after(async () => {
+    await http.close();
+    await s.store.close();
+  });
+  const ids = async q => (await http.call("GET", "/restaurants?q=" + encodeURIComponent(q))).json.data.items.map(r => r.id);
+  assert.deepEqual(await ids("Hokkaido"), [1]);
+  // "Phở bò" là tên món của nhà hàng 3, không có trong tên nhà hàng nào.
+  assert.deepEqual(await ids("phở bò"), [3]);
+  assert.deepEqual(await ids("không có món này"), []);
+  // Món ngừng bán không còn làm nhà hàng xuất hiện trong kết quả.
+  const dish = (await s.store.rows("menu_items", {
+    restaurant_id: 3
+  })).find(item => item.name.toLocaleLowerCase("vi").includes("phở bò"));
+  await s.catalog.saveItem(await s.user(13), dish.id, {
+    available: false
+  });
+  assert.deepEqual(await ids("phở bò"), []);
+});
+test("Restaurant profile: manager edits own restaurant only, values validated, customers see the change", async t => {
+  const s = await fixture();
+  const http = await serve(s);
+  t.after(async () => {
+    await http.close();
+    await s.store.close();
+  });
+  const [manager, other, customer] = await Promise.all(["nhahang@gomeal.vn", "nhahang2@gomeal.vn", "khach@gomeal.vn"].map(email => s.auth.login({
+    email,
+    password: "demo12345"
+  }).then(session => session.token)));
+  const before = await s.store.restaurant(1);
+  const saved = await http.call("PATCH", "/manager/restaurant", {
+    name: "Hokkaido Sachi Lê Lai",
+    cuisine: "Nhật Bản · Sushi",
+    address: "99 Lê Lai, Quận 1",
+    phone: "0281234567"
+  }, manager);
+  assert.equal(saved.status, 200);
+  assert.equal(saved.json.data.restaurant.name, "Hokkaido Sachi Lê Lai");
+  const shown = (await http.call("GET", "/restaurants/1/menu")).json.data.restaurant;
+  assert.deepEqual([shown.name, shown.cuisine, shown.address, shown.phone], ["Hokkaido Sachi Lê Lai", "Nhật Bản · Sushi", "99 Lê Lai, Quận 1", "0281234567"]);
+  // Tọa độ và trạng thái không đổi qua API này.
+  const after = await s.store.restaurant(1);
+  assert.deepEqual([after.lat, after.lng, after.status], [before.lat, before.lng, before.status]);
+  assert.equal((await http.call("PATCH", "/manager/restaurant", {
+    lat: 0,
+    status: "INACTIVE"
+  }, manager)).status, 400);
+  assert.equal((await http.call("PATCH", "/manager/restaurant", {
+    name: "  "
+  }, manager)).status, 400);
+  assert.equal((await http.call("PATCH", "/manager/restaurant", {
+    phone: "12345"
+  }, manager)).status, 400);
+  // Quản lý khác chỉ sửa được nhà hàng của mình; nêu rõ nhà hàng 1 thì bị từ chối.
+  assert.equal((await http.call("PATCH", "/manager/restaurant", {
+    restaurantId: 1,
+    name: "Chiếm quyền"
+  }, other)).status, 403);
+  assert.equal((await http.call("PATCH", "/manager/restaurant", {
+    name: "Chiếm quyền"
+  }, customer)).status, 403);
+  assert.equal((await http.call("PATCH", "/manager/restaurant", {
+    name: "Chiếm quyền"
+  })).status, 401);
+  assert.equal((await s.store.restaurant(1)).name, "Hokkaido Sachi Lê Lai");
+});

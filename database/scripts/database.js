@@ -9,7 +9,8 @@ export async function seedLoad(store) {
         for (let id=1000; id<1100; id++) await store.insert('users', {
             id,email:`load${id}@gomeal.vn`,name:`Khách tải ${id}`,phone:'0912345678',role:'CUSTOMER',password_hash,
         });
-        for (let id=3; id<=100; id++) await store.insert('restaurants', {
+        // Dữ liệu demo đã có sẵn một số nhà hàng (hiện là 1–5); chỉ thêm các mã còn trống cho đủ 100.
+        for (let id=1; id<=100; id++) if (!await store.restaurant(id)) await store.insert('restaurants', {
             id,manager_id:11,name:`Nhà hàng ${id}`,address:`${id} Nguyễn Trãi`,cuisine:'Việt Nam',
             // Lưới cách nhau 0,03° (~3,3 km) phủ khoảng 30 km, để mỗi vòng 5 km chỉ chứa vài nhà hàng và spatial index có tác dụng.
             lat:10.7705+((id%10)-5)*0.03,lng:106.6932+(Math.floor(id/10)-5)*0.03,status:'ACTIVE',

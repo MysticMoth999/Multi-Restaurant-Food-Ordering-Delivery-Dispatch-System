@@ -13,7 +13,7 @@
 │   ├── js/  css/  img/
 ├── backend/           M2 · @gomeal/backend — API Node.js + Express 5
 │   ├── src/           app.js (controller), services/, adapters/, domain/
-│   ├── test/          27 test nghiệp vụ (RAM và MySQL)
+│   ├── test/          33 test nghiệp vụ (RAM và MySQL)
 │   ├── scripts/       dữ liệu demo, mô phỏng vận hành
 │   └── docs/          API.md, yêu cầu, kết quả test, audit
 ├── database/          M3 · @gomeal/database — MySQL 8
@@ -21,12 +21,12 @@
 │   ├── src/           mysql-store.js (adapter, transaction, truy vấn vị trí)
 │   ├── test/          8 test CSDL (rollback, tranh chấp đồng thời, restart)
 │   ├── scripts/       migrate/seed, đo tải NFR-01, MySQL riêng cổng 3307
-│   └── docs/          ERD, kết quả đo NFR, bàn giao M4
-├── tests/             M4 · Kế hoạch kiểm thử, Playwright E2E, API test
+│   └── docs/          ERD, kết quả đo NFR
+├── tests/             M4 · @gomeal/tests — test API nghiệm thu, Playwright E2E, đo NFR-05
 ├── docs/              Báo cáo, hướng dẫn chạy, bảng truy vết yêu cầu → code → test
 ├── scripts/           npm run setup / start / test cho cả repo
 ├── .github/           CI (GitHub Actions), mẫu Pull Request, mẫu báo lỗi, CODEOWNERS
-├── package.json       npm workspaces: backend, database
+├── package.json       npm workspaces: backend, database, tests
 └── .env.example       Cấu hình mẫu (npm run setup tạo .env)
 ```
 
@@ -49,8 +49,9 @@ Mở **http://127.0.0.1:3000**. Mật khẩu chung `demo12345`: `khach@gomeal.vn
 | `npm start` | Bật MySQL nếu đang tắt, chạy backend; backend phục vụ luôn giao diện |
 | `npm run start:demo` | Không cần MySQL (dữ liệu trong RAM); dùng sau `npm run setup -- --no-db` |
 | `npm run simulate -- --orders 4 --every 15` | Mô phỏng khách đặt đơn, nhà hàng xác nhận, tài xế chạy trên bản đồ |
-| `npm test` | Toàn bộ test: backend trên RAM và MySQL, database |
-| `npm run coverage` / `npm run benchmark` | Coverage service (NFR-04) / đo tải (NFR-01) |
+| `npm test` | Test tự động: backend trên RAM và MySQL, API nghiệm thu, database |
+| `npm run e2e` | Kịch bản giao diện Playwright cho bốn vai trò (lần đầu chạy `npm run e2e:install`) |
+| `npm run coverage` / `npm run benchmark` / `npm run nfr05` | Coverage service (NFR-04) / đo tải (NFR-01) / đo độ trễ hiển thị (NFR-05) |
 
 ## Tài liệu
 

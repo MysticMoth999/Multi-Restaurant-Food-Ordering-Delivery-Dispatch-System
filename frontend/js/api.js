@@ -1,5 +1,5 @@
 /*
- * Lớp gọi API của View. Mọi trang chỉ lấy dữ liệu qua đây (mục 15.3).
+ * Lớp gọi API của View. Mọi trang chỉ lấy dữ liệu qua đây (mục 4.1.3).
  * Nối backend M2 (docs/API.md). Muốn chạy lại bản giả lập: đặt USE_MOCK = true và nạp mock-backend.js trước file này.
  * Lỗi của M2 có dạng { code, error, requestId, data? }; ApiError giữ nguyên các trường đó cho trang xử lý.
  */
@@ -123,6 +123,9 @@
             dashboard: () => get("/manager/dashboard"),
             addItem: body => post("/manager/menu", body).then(d => d.item),
             updateItem: (id, body) => patch(`/manager/menu/${id}`, body).then(d => d.item),
+            updateRestaurant: body => patch("/manager/restaurant", body).then(d => d.restaurant),
+            addOption: (itemId, body) => post(`/manager/menu/${itemId}/options`, body).then(d => d.item),
+            updateOption: (itemId, optionId, body) => patch(`/manager/menu/${itemId}/options/${optionId}`, body).then(d => d.item),
             uploadImage: (id, file) => request("POST", `/manager/menu/${id}/image`, null, file).then(d => d.item),
             transition,
             cancel: (order, reason) => post(`/manager/orders/${order.id}/cancel`, { expectedVersion: order.version, reason }).then(d => d.order)

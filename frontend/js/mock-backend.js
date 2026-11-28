@@ -1,7 +1,7 @@
 /*
  * GoMeal — backend giả lập, chỉ để minh họa UI.
  * Làm thay backend thật những việc mà View không được tự làm: cấp token kèm vai trò (FR-12), tính tiền (BR-03),
- * chuyển trạng thái đơn (mục 8) và mời tài xế gần nhất (mục 7.4). Không có transaction, idempotency hay bảo mật thật.
+ * chuyển trạng thái đơn (mục 2.5.5) và mời tài xế gần nhất (mục 2.5.4). Không có transaction, idempotency hay bảo mật thật.
  * Dữ liệu lưu trong localStorage để các trang dùng chung. Trang không gọi file này trực tiếp mà đi qua api.js.
  */
 (() => {

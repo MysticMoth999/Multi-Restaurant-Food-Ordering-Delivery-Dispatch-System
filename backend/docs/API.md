@@ -22,13 +22,14 @@ Email không phân biệt hoa thường. Mật khẩu 6–128 ký tự, phone n�
 
 | Method | Path | Quyền | Chi tiết |
 |---|---|---|---|
-| GET | /restaurants?q=...&page=1 | Công khai | ACTIVE, 20/trang; tìm theo tên; có thể thêm `lat,lng`, lọc 5 km, gần trước |
+| GET | /restaurants?q=...&page=1 | Công khai | ACTIVE, 20/trang; `q` tìm theo tên nhà hàng hoặc tên món đang bán; có thể thêm `lat,lng`, lọc 5 km, gần trước |
 | GET | /restaurants/:id/menu | Công khai | `{restaurant,items}`; món có `options:[{id,name,surcharge,available}]` |
 | GET | /pricing | Công khai | Bảng phí giao theo bậc km (đã nhân giá xăng), giá xăng, mức giảm theo giá trị đơn |
 | GET | /config | Công khai | `{maps:{provider,googleMapsApiKey}}`: `provider` là `google` khi `.env` có `GOOGLE_MAPS_API_KEY`, ngược lại `openstreetmap` (key `null`). Giao diện dùng để chọn bản đồ và dịch vụ chỉ đường |
 | POST | /cart/quote | Công khai; gửi token để dùng voucher | `{restaurantId,items,deliveryLocation?,voucherCode?}` → quote bên dưới |
 | GET | /vouchers/mine | CUSTOMER | `{items}`: voucher khách còn dùng được |
 | GET | /manager/dashboard?restaurantId=1 | MANAGER sở hữu | `{restaurant,items,orders}`; tối đa 100 đơn mới nhất |
+| PATCH | /manager/restaurant | MANAGER sở hữu | `{restaurantId?,name?,cuisine?,address?,phone?}` → `{restaurant}`; phone gồm 10 chữ số; không đổi tọa độ và trạng thái |
 | POST | /manager/menu | MANAGER | `{restaurantId?,name,price,categoryId?,description?,ingredients?,available?}` → `{item}` |
 | POST | /manager/menu/:id/image | MANAGER sở hữu | Body là file ảnh (`Content-Type: image/jpeg|png|webp`, tối đa 2 MB) → `{item}` có `imageUrl` |
 | PATCH | /manager/menu/:id | MANAGER sở hữu | Các trường sửa của món; không xóa vật lý, đặt available=false |

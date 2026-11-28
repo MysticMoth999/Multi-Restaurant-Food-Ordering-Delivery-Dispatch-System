@@ -9,7 +9,7 @@ Repo dùng **GitHub Flow**: nhánh `main` luôn chạy được; mọi thay đ�
 | `frontend/` | M1 | (trang tĩnh, backend phục vụ) |
 | `backend/` | M2 | `@gomeal/backend` |
 | `database/` | M3 | `@gomeal/database` |
-| `tests/` | M4 | (M4 thêm `package.json` khi viết Playwright) |
+| `tests/` | M4 | `@gomeal/tests` |
 | `docs/`, `scripts/`, `.github/`, file ở gốc | Nhóm trưởng | |
 
 Chỉ sửa thư mục của mình. Cần đổi chỗ người khác (API, schema, selector giao diện) thì nhắn người phụ trách hoặc ghi rõ trong PR.
@@ -46,8 +46,8 @@ Lời nhắn commit: `<phần>: <việc đã làm>`, ví dụ `m1: thêm bản �
 |---|---|---|
 | `.github/workflows/ci.yml` — job **Kiểm tra tĩnh (ESLint + SonarJS)** | Mỗi PR, mỗi lần `main` đổi, bấm tay | `npm ci`, kiểm cú pháp backend, `npm run lint` cả repo, `npm audit` thư viện chạy thật |
 | `.github/workflows/ci.yml` — job **Test backend + database** | Như trên | MySQL 8 (service container), `npm run setup`, `npm test`, coverage (in ra trang tóm tắt của lần chạy), chạy thử server và gọi API + giao diện; lưu coverage và log server thành artifact `ket-qua-test` |
+| `.github/workflows/ci.yml` — job **E2E giao diện (Playwright)** | Như trên | Cài Chromium, `npm run e2e` trên backend chế độ dữ liệu RAM; lưu báo cáo Playwright thành artifact |
 | `.github/workflows/release.yml` | Đẩy tag `v*` | Lint + test lại, tạo GitHub Release kèm file zip mã nguồn |
-| `.github/workflows/ci.yml` — job **E2E (Playwright)** | Như trên | `npm ci`, cài Chromium, test API (TC-07, TC-10), test E2E giao diện (desktop và 390 px) trên dữ liệu RAM; lưu báo cáo Playwright thành artifact `ket-qua-e2e` |
 
 Xem kết quả: tab **Actions** → chọn lần chạy (dấu ✔ xanh là đạt). Chụp màn hình lịch sử Actions cho báo cáo ở trang này.
 
@@ -56,7 +56,7 @@ Xem kết quả: tab **Actions** → chọn lần chạy (dấu ✔ xanh là đ�
 GitHub → **Settings → Branches → Add branch ruleset** (hoặc Branch protection rule) cho `main`:
 
 1. Require a pull request before merging, 1 approval.
-2. Require status checks to pass → chọn **Test backend + database** và **Kiểm tra tĩnh (ESLint + SonarJS)** (mỗi tên xuất hiện sau lần CI đầu tiên có job đó).
+2. Require status checks to pass → chọn **Test backend + database**, **Kiểm tra tĩnh (ESLint + SonarJS)** và **E2E giao diện (Playwright)** (mỗi tên xuất hiện sau lần CI đầu tiên có job đó).
 3. Block force pushes.
 4. (Tuỳ chọn) Điền tài khoản thật vào `.github/CODEOWNERS` và bật "Require review from Code Owners".
 

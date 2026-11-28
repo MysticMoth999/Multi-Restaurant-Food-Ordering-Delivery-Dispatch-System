@@ -1,6 +1,6 @@
 # Chạy mỗi khi mở/cập nhật Pull Request, khi main thay đổi, hoặc bấm tay (Actions → CI → Run workflow).
-# Hai job chạy song song; cả hai nên được đặt là status check bắt buộc của main (CONTRIBUTING.md).
-# Không dùng needs giữa hai job: job bị bỏ qua được GitHub tính là đạt, PR lỗi lint sẽ lọt qua check bắt buộc.
+# Ba job chạy song song; cả ba nên được đặt là status check bắt buộc của main (CONTRIBUTING.md).
+# Không dùng needs giữa các job: job bị bỏ qua được GitHub tính là đạt, PR lỗi lint sẽ lọt qua check bắt buộc.
 name: CI
 
 on:
@@ -115,5 +115,40 @@ jobs:
           path: |
             coverage.txt
             server.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  e2e:
+    name: E2E giao diện (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Ho_Chi_Minh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Cài thư viện (npm workspaces)
+        run: npm ci
+
+      - name: Cài Chromium cho Playwright
+        run: npx playwright install --with-deps chromium
+
+      # Backend chạy bộ lưu RAM (npm run start:demo) do Playwright tự bật; mỗi lần chạy có dữ liệu mẫu sạch.
+      - name: Kịch bản E2E cho bốn vai trò và bề rộng 390 px
+        run: npm run e2e
+
+      - name: Lưu báo cáo Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            tests/playwright-report
+            tests/test-results
           if-no-files-found: ignore
           retention-days: 14

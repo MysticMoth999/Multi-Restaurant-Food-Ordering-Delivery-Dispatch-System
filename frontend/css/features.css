@@ -66,3 +66,13 @@ textarea.control { min-height: 74px; resize: vertical; font: inherit; }
 .voucher-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 14px; align-items: end; }
 .voucher-form .field { margin: 0; }
 .sim-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: .84rem; font-weight: 600; }
+
+/* Hộp thoại tùy chọn của món (trang quản lý nhà hàng) */
+#option-dialog { width: min(640px, calc(100vw - 24px)); }
+.option-list { display: grid; gap: 8px; max-height: 46vh; overflow-y: auto; }
+.option-row { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto auto auto; gap: 8px; align-items: center; }
+.option-add { display: grid; grid-template-columns: minmax(0, 1fr) 130px auto; gap: 8px; align-items: end; padding-top: 12px; border-top: 1px solid var(--line, #e5e7eb); }
+@media (max-width: 560px) {
+    .option-row { grid-template-columns: minmax(0, 1fr) 96px; }
+    .option-add { grid-template-columns: 1fr; }
+}

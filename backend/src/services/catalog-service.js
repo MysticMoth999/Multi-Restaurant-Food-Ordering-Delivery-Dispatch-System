@@ -3,6 +3,7 @@ import { writeFile, unlink, mkdir } from "node:fs/promises";
 import { join, basename } from "node:path";
 import { ensure, integer, text, location } from "../domain/errors.js";
 import { haversineKm } from "../domain/constants.js";
+import { phone } from "./auth-service.js";
 // Nhận diện ảnh theo byte đầu file, không tin Content-Type do client gửi.
 const IMAGE_TYPES = [
   ["jpg", bytes => bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff],
@@ -67,9 +68,13 @@ export class CatalogService {
         pageSize: 20
       };
     }
+    // Tìm theo tên nhà hàng hoặc tên món đang bán của nhà hàng đó.
+    const dishOwners = new Set(search ? (await this.store.rows("menu_items", {
+      available: 1
+    })).filter(item => item.name.toLocaleLowerCase("vi").includes(search)).map(item => item.restaurant_id) : []);
     let rows = (await this.store.rows("restaurants", {
       status: "ACTIVE"
-    })).filter(row => row.name.toLocaleLowerCase("vi").includes(search));
+    })).filter(row => row.name.toLocaleLowerCase("vi").includes(search) || dishOwners.has(row.id));
     rows = await Promise.all(rows.map(async row => ({
       ...(await this.restaurantView(row)),
       ...(point ? {
@@ -127,6 +132,31 @@ export class CatalogService {
     const restaurant = restaurantId ? owned.find(row => row.id === restaurantId) : owned[0];
     ensure(restaurant, "FORBIDDEN", "Nhà hàng không thuộc quản lý.");
     return restaurant;
+  }
+  // Hồ sơ nhà hàng: quản lý sửa tên, loại ẩm thực, địa chỉ, số điện thoại của nhà hàng mình quản lý.
+  // Tọa độ và trạng thái không sửa ở đây (tọa độ ảnh hưởng phí giao, trạng thái do quản trị viên quyết định).
+  async saveRestaurant(user, body) {
+    return await this.store.transaction(async () => {
+      const restaurant = await this.managed(user, body.restaurantId === undefined ? undefined : integer(body.restaurantId, "restaurantId"));
+      const values = {};
+      if (body.name !== undefined) {
+        values.name = text(body.name, "name", 150);
+      }
+      if (body.cuisine !== undefined) {
+        values.cuisine = text(body.cuisine, "cuisine", 100);
+      }
+      if (body.address !== undefined) {
+        values.address = text(body.address, "address", 300);
+      }
+      if (body.phone !== undefined) {
+        values.phone = phone(body.phone);
+      }
+      ensure(Object.keys(values).length, "VALIDATION", "Không có trường hợp lệ để cập nhật.");
+      await this.store.update("restaurants", {
+        id: restaurant.id
+      }, values);
+      return await this.restaurantView(await this.store.restaurant(restaurant.id));
+    });
   }
   async saveItem(user, id, body) {
     return await this.store.transaction(async () => {

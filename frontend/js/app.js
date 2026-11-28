@@ -13,7 +13,7 @@
     };
     App.initials = name => String(name || "?").split(/\s+/).map(w => w[0]).slice(-2).join("").toUpperCase();
 
-    // Nhãn và màu trạng thái đơn, dùng thống nhất trên mọi giao diện (mục 16.5 của tài liệu).
+    // Nhãn và màu trạng thái đơn, dùng thống nhất trên mọi giao diện (mục 4.3.6 của báo cáo).
     App.STATUS = {
         PENDING: ["Chờ xác nhận", ""], CONFIRMED: ["Đã xác nhận", ""], PREPARING: ["Đang chuẩn bị", ""],
         READY_FOR_PICKUP: ["Chờ tài xế", ""], DRIVER_ASSIGNED: ["Đã có tài xế", "blue"], PICKED_UP: ["Đã lấy món", "blue"],

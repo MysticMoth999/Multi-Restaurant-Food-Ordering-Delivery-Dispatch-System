@@ -1,17 +1,17 @@
 {
-  "date": "2026-11-18T06:25:01.229Z",
+  "date": "2026-11-15T10:33:56.955Z",
   "timezone": "Asia/Bangkok",
-  "node": "v26.13.0",
+  "node": "v25.1.0",
   "machine": {
     "os": "win32 10.0.26300",
-    "cpu": "Intel(R) Core(TM) i3-10110U CPU @ 2.10GHz",
-    "logicalCpus": 4,
-    "ramGB": 7.826744079589844
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "logicalCpus": 12,
+    "ramGB": 15.711418151855469
   },
   "database": "gomeal_m3_load",
   "backend": {
     "engine": "MySQL InnoDB",
-    "version": "8.4.10",
+    "version": "8.0.46",
     "flushLogAtCommit": 1,
     "syncBinlog": 1,
     "binaryLog": 0,
@@ -29,25 +29,25 @@
   "officialScenario": true,
   "endpoints": {
     "restaurants": {
-      "requests": 19261,
+      "requests": 19634,
       "errors": 0,
       "errorRate": 0,
-      "p95Ms": 106.99890000000596,
-      "rps": 32.10166666666667
+      "p95Ms": 20.99890000000596,
+      "rps": 32.723333333333336
     },
     "menu": {
-      "requests": 19228,
+      "requests": 19640,
       "errors": 0,
       "errorRate": 0,
-      "p95Ms": 71.18960000004154,
-      "rps": 32.04666666666667
+      "p95Ms": 27.66059999994468,
+      "rps": 32.733333333333334
     },
     "order": {
-      "requests": 19214,
+      "requests": 19600,
       "errors": 0,
       "errorRate": 0,
-      "p95Ms": 116.50680000003194,
-      "rps": 32.02333333333333
+      "p95Ms": 28.530599999940023,
+      "rps": 32.666666666666664
     }
   },
   "pass": true

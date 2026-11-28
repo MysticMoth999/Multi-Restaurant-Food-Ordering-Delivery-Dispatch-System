@@ -21,6 +21,8 @@
         "lint": "eslint . --max-warnings 0",
         "test:backend": "npm test -w @gomeal/backend",
         "test:database": "npm test -w @gomeal/database",
+        "test:api": "npm test -w @gomeal/tests",
+        "nfr05": "npm run nfr05 -w @gomeal/tests",
         "coverage": "npm run test:coverage -w @gomeal/backend",
         "migrate": "npm run migrate -w @gomeal/database",
         "benchmark": "npm run benchmark -w @gomeal/database",

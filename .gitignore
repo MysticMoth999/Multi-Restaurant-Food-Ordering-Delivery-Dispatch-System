@@ -27,3 +27,5 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .claude/settings.local.json
+# Tệp tạm khi đo NFR-05 (số liệu tải trung gian)
+tests/results/.nfr05-*.json

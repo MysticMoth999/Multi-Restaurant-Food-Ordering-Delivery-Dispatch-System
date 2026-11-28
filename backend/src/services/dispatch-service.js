@@ -64,7 +64,7 @@ export class DispatchService {
       return;
     }
     const restaurant = await this.store.restaurant(order.restaurant_id);
-    // Mục 7.4: chỉ điều phối khi tọa độ nhà hàng hợp lệ; thiếu tọa độ thì không tính được khoảng cách.
+    // Mục 2.5.4: chỉ điều phối khi tọa độ nhà hàng hợp lệ; thiếu tọa độ thì không tính được khoảng cách.
     if (!validPoint(restaurant)) {
       if (order.retry_at === null) {
         await this.store.update("orders", {

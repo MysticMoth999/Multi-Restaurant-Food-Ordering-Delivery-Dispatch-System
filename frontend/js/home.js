@@ -1,4 +1,4 @@
-/* Trang chủ: danh sách nhà hàng ACTIVE lấy từ API, tìm theo tên nhà hàng (M2 chưa tìm theo tên món). */
+/* Trang chủ: danh sách nhà hàng ACTIVE lấy từ API, tìm theo tên nhà hàng hoặc tên món đang bán. */
 (() => {
     const grid = document.querySelector("#restaurant-grid");
     const empty = document.querySelector("#restaurant-empty");

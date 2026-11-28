@@ -184,8 +184,9 @@ export class MysqlStore {
             } else {geo=' AND lat BETWEEN ? AND ?';args.push(minLat,maxLat);}
         }
         const sql=`SELECT ${this.select('restaurants')},${distance} AS distance_km FROM restaurants
-            WHERE status='ACTIVE'${geo} AND LOCATE(?,name)>0`;
-        args.push(search);
+            WHERE status='ACTIVE'${geo} AND (LOCATE(?,restaurants.name)>0 OR EXISTS(
+                SELECT 1 FROM menu_items m WHERE m.restaurant_id=restaurants.id AND m.available=1 AND LOCATE(?,m.name)>0))`;
+        args.push(search,search);
         const filtered=`SELECT * FROM (${sql}) candidates${point ? ' WHERE distance_km<=5' : ''}`;
         const [{n:total}]=await this.query(`SELECT count(*) AS n FROM (${filtered}) counted`,args);
         const items=await this.query(`${filtered} ORDER BY ${point ? 'distance_km,' : ''}id LIMIT 20 OFFSET ?`,[...args,(page-1)*20]);

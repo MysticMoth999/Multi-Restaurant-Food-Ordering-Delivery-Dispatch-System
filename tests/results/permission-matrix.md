@@ -1,6 +1,6 @@
 # Ma trận quyền TC-07 (NFR-03)
 
-Kết quả: **203/203** ca đạt (100%).
+Kết quả: **210/210** ca đạt (100%).
 
 | Endpoint | Trường hợp | Mong đợi | Thực tế | Kết quả |
 |---|---|---:|---:|---|
@@ -82,6 +82,12 @@ Kết quả: **203/203** ca đạt (100%).
 | GET /manager/dashboard | vai trò DRIVER (sai vai trò) | 403 | 403 | PASS |
 | GET /manager/dashboard | vai trò ADMIN (sai vai trò) | 403 | 403 | PASS |
 | GET /manager/dashboard | manager2 (đúng vai trò, sai chủ sở hữu) | 403 | 403 | PASS |
+| PATCH /manager/restaurant | không token | 401 | 401 | PASS |
+| PATCH /manager/restaurant | token giả | 401 | 401 | PASS |
+| PATCH /manager/restaurant | vai trò CUSTOMER (sai vai trò) | 403 | 403 | PASS |
+| PATCH /manager/restaurant | vai trò DRIVER (sai vai trò) | 403 | 403 | PASS |
+| PATCH /manager/restaurant | vai trò ADMIN (sai vai trò) | 403 | 403 | PASS |
+| PATCH /manager/restaurant | manager2 (đúng vai trò, sai chủ sở hữu) | 403 | 403 | PASS |
 | POST /manager/menu | không token | 401 | 401 | PASS |
 | POST /manager/menu | token giả | 401 | 401 | PASS |
 | POST /manager/menu | vai trò CUSTOMER (sai vai trò) | 403 | 403 | PASS |
@@ -190,6 +196,7 @@ Kết quả: **203/203** ca đạt (100%).
 | POST /manager/orders/1/cancel | token hết hạn (61 phút) | 401 | 401 | PASS |
 | POST /orders/1/transitions | token hết hạn (61 phút) | 401 | 401 | PASS |
 | GET /manager/dashboard | token hết hạn (61 phút) | 401 | 401 | PASS |
+| PATCH /manager/restaurant | token hết hạn (61 phút) | 401 | 401 | PASS |
 | POST /manager/menu | token hết hạn (61 phút) | 401 | 401 | PASS |
 | POST /manager/menu/1/image | token hết hạn (61 phút) | 401 | 401 | PASS |
 | PATCH /manager/menu/1 | token hết hạn (61 phút) | 401 | 401 | PASS |

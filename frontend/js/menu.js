@@ -1,7 +1,7 @@
 /*
  * Trang thực đơn của một nhà hàng (Customer Menu App).
  * Giỏ chỉ lưu lựa chọn (món, option, số lượng). Thành tiền từng dòng, tiền món, phí giao và tổng
- * đều lấy từ API báo giá của backend; trang không tự tính tiền (mục 15.3).
+ * đều lấy từ API báo giá của backend; trang không tự tính tiền (mục 4.1.3).
  * Option của M2 là danh sách độc lập, ID số (items[].options): khách chọn 0..n option cho mỗi món.
  * Đặt đơn gửi quoteFingerprint của báo giá đang hiển thị và requestKey (giữ nguyên khi thử lại cùng nội dung).
  */

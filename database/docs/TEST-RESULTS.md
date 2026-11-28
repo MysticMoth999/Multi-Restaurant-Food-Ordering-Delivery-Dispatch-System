@@ -1,5 +1,15 @@
 # Kết quả kiểm thử M3 trên MySQL 8
 
+**Chạy lại 15/11/2026 (Asia/Bangkok) trên bản nộp**, sau khi API tìm nhà hàng tìm thêm theo tên món (truy vấn `restaurantPage` có thêm `EXISTS` trên `menu_items`) và sửa lệnh nạp bộ dữ liệu tải (`seedLoad` chỉ thêm các mã nhà hàng còn trống, vì dữ liệu mẫu đã có 5 nhà hàng). Cùng máy và cấu hình với lần đo 21/10/2026.
+
+| Hạng mục | Kết quả |
+|---|---|
+| `npm test` ở gốc repo | Backend 33/33 trên RAM và 33/33 trên MySQL; test API 62/62; database 8/8 (NFR-02 20/20, NFR-06 100/100 vòng) |
+| NFR-01 (`npm run benchmark`, 100 người dùng ảo, làm nóng 120 giây, đo 600 giây) | p95: tìm nhà hàng 21,00 ms; xem thực đơn 27,66 ms; xem đơn 28,53 ms; 0 lỗi trên 58.874 yêu cầu. Số liệu gốc: `NFR-01-results.json` |
+| NFR-05 (`npm run nfr05`, trong lúc chạy tải theo kịch bản NFR-01) | 105 lần đổi trạng thái; p50 2,0 giây; p95 3,7 giây; lớn nhất 4,0 giây; 0 lần vượt 5 giây. Số liệu gốc: `tests/results/NFR-05-results.json` |
+
+Các phần dưới là kết quả các lần chạy trước, giữ lại để đối chiếu.
+
 Ngày 21/10/2026, Asia/Bangkok. Lần chạy lại sau audit (xóa phiên hết hạn bằng một câu DELETE, trải dữ liệu tải): M2 22/22 trên RAM và MySQL, M3 8/8, seed SQL nhập lại đạt. Sau migration 002: M2 27/27 trên RAM và MySQL, M3 8/8 (NFR-02 so sánh cả 18 bảng, NFR-06 100/100 vòng), seed_demo.sql và seed_load.sql xuất lại và nhập thử đạt. Kết quả đo thực tế trên MySQL Community 8.0.46, InnoDB, mysql2 3.24.6, Node.js 25.1.0, Windows 10.0.26300. Máy Intel Core i5-12450H, 12 logical CPU, RAM khoảng 15,71 GiB. MySQL instance riêng localhost:3307; pool API tối đa 20 connection. Không dùng MemoryStore để kết luận NFR CSDL.
 
 ## Kiểm thử chức năng và tích hợp

@@ -16,6 +16,7 @@
     let data = null;
     let editingId = null;
     let cancelId = null;
+    let optionItemId = null;
     let busy = false;
 
     const stat = (label, icon, value, note) =>
@@ -23,7 +24,7 @@
     const orderById = id => data.orders.find(o => o.id === id);
     const count = statuses => data.orders.filter(o => statuses.includes(o.status)).length;
 
-    // M2 chưa có API chỉ số (doanh thu, đánh giá): chỉ đếm số đơn/món từ dữ liệu đang có, không tự cộng tiền.
+    // Chỉ đếm số đơn/món từ dữ liệu backend trả; trang không tự cộng tiền.
     function renderSummary() {
         const r = data.restaurant;
         document.querySelectorAll("[data-restaurant-name]").forEach(el => { el.textContent = r.name; });
@@ -68,7 +69,7 @@
                 <td><small>${options(i)}</small></td>
                 <td>${App.vnd(i.price)}</td>
                 <td>${i.available ? '<span class="pill green">Đang bán</span>' : '<span class="pill red">Tạm hết</span>'}</td>
-                <td><div class="row-actions"><button class="button outline small" data-edit="${i.id}">Sửa</button><button class="button outline small" data-toggle="${i.id}">${i.available ? "Ngừng bán" : "Mở bán"}</button></div></td>
+                <td><div class="row-actions"><button class="button outline small" data-edit="${i.id}">Sửa</button><button class="button outline small" data-options="${i.id}">Tùy chọn</button><button class="button outline small" data-toggle="${i.id}">${i.available ? "Ngừng bán" : "Mở bán"}</button></div></td>
             </tr>`).join("") : '<tr><td colspan="5" class="empty-state">Không có món phù hợp.</td></tr>';
     }
 
@@ -84,7 +85,9 @@
                 f.name.value = data.restaurant.name;
                 f.cuisine.value = data.restaurant.cuisine || "";
                 f.address.value = data.restaurant.address || "";
+                f.phone.value = data.restaurant.phone || "";
             }
+            if (optionItemId && $("#option-dialog").open) renderOptions();
         } catch (e) {
             App.fail(e);
         }
@@ -120,6 +123,61 @@
         $("#item-dialog").showModal();
     }
 
+    // Tùy chọn của một món: sửa tên, phụ thu, tạm hết/mở lại, thêm mới (FR-08).
+    function renderOptions() {
+        const item = data.items.find(i => i.id === optionItemId);
+        if (!item) return $("#option-dialog").close();
+        $("#option-item-name").textContent = "“" + item.name + "”";
+        $("#option-list").innerHTML = item.options.length ? item.options.map(o => `
+            <form class="option-row" data-option-row="${o.id}">
+                <input class="control" name="name" required maxlength="100" value="${App.esc(o.name)}" aria-label="Tên tùy chọn">
+                <input class="control" name="surcharge" type="number" min="0" step="1000" required value="${o.surcharge}" aria-label="Phụ phí (đ)">
+                ${o.available ? '<span class="pill green">Đang bán</span>' : '<span class="pill red">Tạm hết</span>'}
+                <button class="button outline small" type="submit">Lưu</button>
+                <button class="button outline small" type="button" data-option-toggle="${o.id}">${o.available ? "Tạm hết" : "Mở lại"}</button>
+            </form>`).join("") : '<p class="empty-state">Món này chưa có tùy chọn.</p>';
+    }
+    async function saveOption(action, okMessage) {
+        $("#option-error").textContent = "";
+        try {
+            const item = await action();
+            data.items = data.items.map(i => (i.id === item.id ? item : i));
+            renderOptions();
+            renderMenu();
+            App.toast(okMessage);
+        } catch (err) {
+            if (err.status === 401) return App.goLogin();
+            $("#option-error").textContent = err.message;
+        }
+    }
+    $("#option-list").addEventListener("submit", e => {
+        e.preventDefault();
+        const row = e.target.closest("[data-option-row]");
+        if (!row || !row.reportValidity()) return;
+        saveOption(() => api.manager.updateOption(optionItemId, +row.dataset.optionRow, { name: row.elements.name.value.trim(), surcharge: Number(row.elements.surcharge.value) }), "Đã lưu tùy chọn.");
+    });
+    $("#option-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!e.target.reportValidity()) return;
+        const f = e.target.elements;
+        await saveOption(() => api.manager.addOption(optionItemId, { name: f.name.value.trim(), surcharge: Number(f.surcharge.value) }), "Đã thêm tùy chọn.");
+        if (!$("#option-error").textContent) e.target.reset();
+    });
+    $("#settings-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!e.target.reportValidity()) return;
+        const f = e.target.elements;
+        $("#settings-error").textContent = "";
+        try {
+            data.restaurant = { ...data.restaurant, ...(await api.manager.updateRestaurant({ restaurantId: data.restaurant.id, name: f.name.value.trim(), cuisine: f.cuisine.value.trim(), address: f.address.value.trim(), phone: f.phone.value.trim() })) };
+            renderSummary();
+            App.toast("Đã lưu thông tin nhà hàng.");
+        } catch (err) {
+            if (err.status === 401) return App.goLogin();
+            $("#settings-error").textContent = err.message;
+        }
+    });
+
     document.addEventListener("click", e => {
         const b = e.target.closest("button");
         if (!b || !data) return;
@@ -133,6 +191,17 @@
             run(() => api.manager.updateItem(item.id, { available: !item.available }), item.available ? "Đã ngừng bán món." : "Đã mở bán lại món.");
         }
         if (d.edit) openItemDialog(data.items.find(i => i.id === +d.edit));
+        if (d.options) {
+            optionItemId = +d.options;
+            $("#option-form").reset();
+            $("#option-error").textContent = "";
+            renderOptions();
+            $("#option-dialog").showModal();
+        }
+        if (d.optionToggle) {
+            const option = data.items.find(i => i.id === optionItemId).options.find(o => o.id === +d.optionToggle);
+            saveOption(() => api.manager.updateOption(optionItemId, option.id, { available: !option.available }), option.available ? "Đã tạm ngừng tùy chọn." : "Đã mở lại tùy chọn.");
+        }
         if (d.cancel) {
             const order = orderById(+d.cancel);
             if (!order) return;
@@ -188,6 +257,6 @@
 
     App.requireRole("MANAGER").then(() => {
         reload(true);
-        App.poll(() => { if (!document.querySelector("dialog[open]")) reload(); }, 5000);
+        App.poll(() => { if (!document.querySelector("dialog[open]") && !$("#settings-form").contains(document.activeElement)) reload(); }, 5000);
     });
 })();

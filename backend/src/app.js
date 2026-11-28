@@ -224,6 +224,9 @@ export function createApp(system, options = {}) {
     };
   }));
   app.get("/api/manager/dashboard", identify, role("MANAGER"), send(async req => await catalog.managerDashboard(req.user, req.query.restaurantId === undefined ? undefined : integer(Number(req.query.restaurantId), "restaurantId"))));
+  app.patch("/api/manager/restaurant", identify, role("MANAGER"), send(async req => ({
+    restaurant: await catalog.saveRestaurant(req.user, req.body)
+  })));
   app.post("/api/manager/menu", identify, role("MANAGER"), send(async req => ({
     item: await catalog.saveItem(req.user, null, req.body)
   })));

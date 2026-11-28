@@ -56,6 +56,7 @@ const ENDPOINTS = [
     { m: "POST", p: c => `/manager/orders/${c.orderId}/cancel`, body: () => ({ expectedVersion: 1, reason: "test" }), roles: ["MANAGER"], owner: ["manager2"] },
     { m: "POST", p: c => `/orders/${c.orderId}/transitions`, body: () => ({ targetStatus: "CONFIRMED", expectedVersion: 1 }), roles: ["MANAGER", "DRIVER"], owner: ["manager2"] },
     { m: "GET", p: () => "/manager/dashboard?restaurantId=1", roles: ["MANAGER"], owner: ["manager2"], probe: "manager" },
+    { m: "PATCH", p: () => "/manager/restaurant", body: () => ({ restaurantId: 1, name: "Thử quyền" }), roles: ["MANAGER"], owner: ["manager2"] },
     { m: "POST", p: () => "/manager/menu", body: () => ({ restaurantId: 1, name: "Món thử quyền", price: 10000 }), roles: ["MANAGER"], owner: ["manager2"] },
     { m: "POST", p: () => "/manager/menu/1/image", body: () => PNG, roles: ["MANAGER"], owner: ["manager2"] },
     { m: "PATCH", p: () => "/manager/menu/1", body: () => ({ price: 51000 }), roles: ["MANAGER"], owner: ["manager2"] },

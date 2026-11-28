@@ -117,10 +117,13 @@ Trạng thái đơn: `PENDING → CONFIRMED → PREPARING → READY_FOR_PICKUP �
 ## 6. Kiểm thử
 
 ```powershell
-npm test             # cả ba bộ (~6 phút): backend trên RAM (27 test), backend trên MySQL (27 test), database (8 test, có 100 vòng tranh chấp)
+npm test             # (~6 phút) backend trên RAM (33 test), API nghiệm thu (62 test), backend trên MySQL (33 test), database (8 test, có 100 vòng tranh chấp)
 npm run test:backend # chỉ backend trên RAM (~20 giây)
 npm run coverage     # coverage các service backend
 npm run benchmark    # đo NFR-01: 2 phút làm nóng + 10 phút đo
+npm run e2e:install  # một lần: tải Chromium cho Playwright
+npm run e2e          # 23 kịch bản giao diện (~3 phút); tự bật backend ở chế độ dữ liệu RAM, cần cổng 3000 trống hoặc đang chạy npm run start:demo
+npm run nfr05        # đo NFR-05 trong điều kiện tải NFR-01 (~12 phút, cần MySQL)
 ```
 
 Test chỉ xóa các schema có đuôi `_test`; không đụng dữ liệu demo `gomeal_m3`.

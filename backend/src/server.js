@@ -28,6 +28,7 @@ const app = createApp(system, {
     corsOrigin: process.env.CORS_ORIGIN,
     uiDir: serveUi ? uiDir : undefined,
     googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY?.trim() || undefined,
+    loginLimit: Number(process.env.LOGIN_RATE_LIMIT) || undefined,
 });
 const server = app.listen(port, process.env.HOST ?? "127.0.0.1", (error) => {
     // Express 5 gọi callback cả khi lỗi (ví dụ cổng đã bị chiếm); báo rõ rồi thoát.

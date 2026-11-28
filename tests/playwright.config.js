@@ -28,6 +28,8 @@ export default defineConfig({
     command: 'npm run start:demo --prefix ..',
     url: 'http://127.0.0.1:3000/api/health',
     reuseExistingServer: !process.env.CI,
+    // Cả bộ E2E đăng nhập hơn 30 lần/phút từ 127.0.0.1; trên CI chạy nhanh nên chạm giới hạn 30 lần/phút.
+    env: { LOGIN_RATE_LIMIT: '1000' },
     timeout: 120_000,
   },
 });

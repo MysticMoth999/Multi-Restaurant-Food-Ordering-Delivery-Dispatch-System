@@ -144,6 +144,8 @@ export function createApp(system, options = {}) {
   });
   const id = req => integer(Number(req.params.id), "id");
   const attempts = new Map();
+  // Số lần đăng nhập/đăng ký mỗi phút mỗi IP; mặc định 30. E2E nâng lên vì cả bộ test đăng nhập từ cùng một IP.
+  const loginLimit = options.loginLimit ?? 30;
   const throttle = (req, res, next) => {
     const now = system.clock();
     for (const [key, value] of attempts) {
@@ -158,7 +160,7 @@ export function createApp(system, options = {}) {
     };
     entry.count += 1;
     attempts.set(key, entry);
-    ensure(entry.count <= 30, "RATE_LIMIT", "Quá nhiều lần thử. Chờ một phút.");
+    ensure(entry.count <= loginLimit, "RATE_LIMIT", "Quá nhiều lần thử. Chờ một phút.");
     next();
   };
   app.get("/api/health", send(() => ({

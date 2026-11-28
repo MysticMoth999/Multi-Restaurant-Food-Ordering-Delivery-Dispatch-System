@@ -1,6 +1,6 @@
 # Thiết kế CSDL GoMeal cho M3
 
-CSDL triển khai bằng MySQL 8 (InnoDB), adapter bất đồng bộ `mysql2/promise` trên Node.js >=24. Đã chuyển service/controller M2, fixture và test sang async/await cùng lúc. Server M2 dùng schema MySQL qua cấu hình DB_NAME; MemoryStore tiếp tục làm test double. Đặc tả này đối chiếu `backend/docs/M3-CONTRACT.md`, báo cáo mục 7.4, 8.2, 9, 14.7 và các record thực tế của service/fixture M2.
+CSDL triển khai bằng MySQL 8 (InnoDB), adapter bất đồng bộ `mysql2/promise` trên Node.js >=24. Đã chuyển service/controller M2, fixture và test sang async/await cùng lúc. Server M2 dùng schema MySQL qua cấu hình DB_NAME; MemoryStore tiếp tục làm test double. Đặc tả này đối chiếu `backend/docs/M3-CONTRACT.md`, báo cáo mục 2.5.4, 2.5.5, 2.4, 3.10 và các record thực tế của service/fixture M2.
 
 ## Quan hệ thực thể
 
@@ -142,11 +142,11 @@ FR-02: restaurants.location POINT NOT NULL SRID 4326 có SPATIAL INDEX. WKT POIN
 
 restaurantPage lấy hộp bao quanh vòng 5 km bằng MBRIntersects, sau đó dùng ST_Distance_Sphere với bán kính Trái Đất 6371000 m để khớp Haversine M2, lọc distance<=5 km và sắp distance/id, LIMIT 20. Nếu hộp chạm cực hoặc đường đổi ngày, dùng khoảng lat an toàn rồi lọc khoảng cách chính xác. Collation utf8mb4_0900_ai_ci hỗ trợ tìm tên không phân biệt hoa thường và dấu; đây là hành vi MySQL đã chốt.
 
-Mục 7.4: nearestDriver dùng index (status,locked,location_at), loại vị trí cũ quá 120 giây hoặc ở tương lai, tài xế có offer PENDING và cặp đã skip bằng NOT EXISTS/index. Sau đó tính ST_Distance_Sphere và sắp distanceKm, updated_at cũ hơn, id nhỏ hơn. Không áp giới hạn 5 km của nhà hàng cho bài toán tài xế. Không spatial-index cột tài xế nullable; khi mở rộng lớn hơn có thể tách bảng vị trí tài xế online.
+Mục 2.5.4: nearestDriver dùng index (status,locked,location_at), loại vị trí cũ quá 120 giây hoặc ở tương lai, tài xế có offer PENDING và cặp đã skip bằng NOT EXISTS/index. Sau đó tính ST_Distance_Sphere và sắp distanceKm, updated_at cũ hơn, id nhỏ hơn. Không áp giới hạn 5 km của nhà hàng cho bài toán tài xế. Không spatial-index cột tài xế nullable; khi mở rộng lớn hơn có thể tách bảng vị trí tài xế online.
 
 Index B-tree bổ sung cho customer/created_at, restaurant/id, driver/updated_at, hàng đợi status/driver_id/created_at, payment/order_id, dòng/lịch sử/order_id, offer/status/expires_at và khóa skip. Test so kết quả với Haversine, kiểm tọa độ và EXPLAIN cho SPATIAL INDEX. Optimizer có thể chọn index khác trên bộ demo nhỏ.
 
-## Đối chiếu mục 14.7
+## Đối chiếu mục 3.10 (Class Diagram)
 
 | Mô hình báo cáo | Thiết kế triển khai |
 |---|---|
@@ -157,6 +157,6 @@ Index B-tree bổ sung cho customer/created_at, restaurant/id, driver/updated_at
 | Driver, DriverOffer | drivers/driver_offers; lịch sử nhiều đơn, generated-column UNIQUE giới hạn đơn đang giao và lời mời. |
 | OrderStatusHistory | order_history, actor nullable, thứ tự id tăng. |
 | Báo cáo không chốt số nhà hàng/quản lý | manager_id không UNIQUE, hỗ trợ nhiều nhà hàng/quản lý. |
-| Báo cáo không chốt số Payment/đơn hoặc giỏ/khách | MVP chọn UNIQUE payments.order_id và carts.customer_id để khớp code/DTO M2, không suy diễn đây là yêu cầu gốc của mục 14.7. |
+| Báo cáo không chốt số Payment/đơn hoặc giỏ/khách | MVP chọn UNIQUE payments.order_id và carts.customer_id để khớp code/DTO M2, không suy diễn đây là yêu cầu gốc của mục 3.10. |
 
 Đánh giá, ảnh, giờ mở cửa, ETA và nhóm option bắt buộc không thuộc bản schema MVP đã chọn. Xem `UI-DATA-DECISIONS.md` để bàn giao M1/M2.

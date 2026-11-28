@@ -1,6 +1,6 @@
 # Bảng truy vết yêu cầu → mã nguồn → kiểm thử
 
-Mỗi yêu cầu chức năng (FR) và phi chức năng (NFR) trong báo cáo (mục 6, 9, 13) được thực hiện ở đâu và được kiểm bằng test nào. Test tự động chạy bằng `npm test` ở gốc repo và trên GitHub Actions mỗi Pull Request. Cột TC là ca kiểm thử nghiệm thu (mục 13 của báo cáo); test API và kịch bản giao diện của các ca này nằm ở `tests/` (xem `tests/README.md`).
+Mỗi yêu cầu chức năng (FR) và phi chức năng (NFR) trong báo cáo (mục 2.3, 2.4, 6.1) được thực hiện ở đâu và được kiểm bằng test nào. Test tự động chạy bằng `npm test` ở gốc repo và trên GitHub Actions mỗi Pull Request. Cột TC là ca kiểm thử nghiệm thu (mục 6.1 của báo cáo); test API và kịch bản giao diện của các ca này nằm ở `tests/` (xem `tests/README.md`).
 
 Viết tắt file test: **core** = `backend/test/core.test.js`, **http** = `backend/test/http.test.js`, **audit** = `backend/test/audit.test.js`, **feat** = `backend/test/features.test.js`, **db** = `database/test/database.test.js`, **restart** = `database/test/restart.test.js`, **api** = `tests/api-tests/`, **e2e** = `tests/e2e/`.
 

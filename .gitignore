@@ -29,3 +29,6 @@ desktop.ini
 .claude/settings.local.json
 # Tệp tạm khi đo NFR-05 (số liệu tải trung gian)
 tests/results/.nfr05-*.json
+
+# Bản báo cáo để ở gốc repo cho tiện mở; bản nộp nằm ở docs/bao-cao/
+/*.docx

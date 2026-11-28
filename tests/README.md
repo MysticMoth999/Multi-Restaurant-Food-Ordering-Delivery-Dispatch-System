@@ -1,6 +1,6 @@
 # Kiểm thử nghiệm thu (`@gomeal/tests`)
 
-Thư mục này kiểm hệ thống từ bên ngoài, qua HTTP và giao diện, theo các ca TC-01 đến TC-13 ở mục 13 của báo cáo. Test của người viết mã nằm ở `backend/test/` (33 test) và `database/test/` (8 test); bảng nối yêu cầu với mã nguồn và test ở [docs/TRUY-VET.md](../docs/TRUY-VET.md).
+Thư mục này kiểm hệ thống từ bên ngoài, qua HTTP và giao diện, theo các ca TC-01 đến TC-13 ở mục 6.1 của báo cáo. Test của người viết mã nằm ở `backend/test/` (33 test) và `database/test/` (8 test); bảng nối yêu cầu với mã nguồn và test ở [docs/TRUY-VET.md](../docs/TRUY-VET.md).
 
 ## Cấu trúc
 
@@ -31,7 +31,7 @@ npm run e2e:install  # một lần: tải Chromium cho Playwright
 | `manager-options-profile.spec.js` | Quản lý thêm, sửa, tạm ngừng tùy chọn của món; sửa hồ sơ nhà hàng; khách tìm nhà hàng theo tên món | TC-13, FR-02 |
 | `tracking-map.spec.js` | Bản đồ theo dõi tài xế từ lúc nhận đơn tới khi giao xong; đường đi theo đường phố; mất dịch vụ tìm đường thì vẽ đường thẳng có ghi chú; tài xế đang giao gửi vị trí 5 giây/lần | TC-12 |
 | `admin.spec.js` | Tạm ngưng nhà hàng, khóa tài xế, đổi giá xăng, tạo và tắt voucher | TC-09 |
-| `responsive.spec.js` | Bảy trang ở bề rộng 390 px không cuộn ngang, không lỗi console | Mục 16 |
+| `responsive.spec.js` | Bảy trang ở bề rộng 390 px không cuộn ngang, không lỗi console | Mục 6.7 |
 | `smoke.spec.js` | Backend chạy và trang đăng nhập mở được | |
 
 ## Đo NFR-05

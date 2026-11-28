@@ -30,13 +30,13 @@ git push -u origin m2/voucher-het-han
 
 Lên GitHub mở **Pull Request** vào `main`, điền mẫu có sẵn (thay đổi gì, FR/TC liên quan, đã kiểm tra gì). Chờ CI (hai dấu ✔: **Kiểm tra tĩnh (ESLint + SonarJS)** và **Test backend + database**) và một người duyệt, bấm **Squash and merge**, rồi xóa nhánh. Những người khác `git pull` trên `main` để nhận thay đổi.
 
-Lời nhắn commit: `<phần>: <việc đã làm>`, ví dụ `m1: thêm bản đồ theo dõi tài xế`, `m3: migration 003 thêm cột giờ mở cửa`, `docs: cập nhật mục 16 báo cáo`.
+Lời nhắn commit: `<phần>: <việc đã làm>`, ví dụ `m1: thêm bản đồ theo dõi tài xế`, `m3: migration 003 thêm cột giờ mở cửa`, `docs: cập nhật mục 4.3 báo cáo`.
 
 ## Quy tắc riêng từng phần
 
 - **API (M2):** đổi request/response thì cập nhật `backend/docs/API.md` trong cùng PR.
 - **CSDL (M3):** thêm file migration mới `database/sql/00X_*.sql`, không sửa file đã áp (bộ chạy migration kiểm checksum). Chạy lại `npm run export-seeds -w @gomeal/database` nếu seed đổi.
-- **Giao diện (M1):** giữ `id`/`data-*` mà test E2E dùng, hoặc báo M4; đổi giao diện thấy rõ thì đính kèm ảnh để cập nhật mục 16 báo cáo.
+- **Giao diện (M1):** giữ `id`/`data-*` mà test E2E dùng, hoặc báo M4; đổi giao diện thấy rõ thì đính kèm ảnh để cập nhật mục 4.3 báo cáo.
 - **Test (M4):** test mới chạy được bằng `npm test` hoặc lệnh riêng ghi trong `tests/README.md`.
 - Không commit `.env` (và mọi `.env.*` trừ `.env.example`), `node_modules/`, `target/`, `backend/uploads/` (đã chặn trong `.gitignore`).
 
@@ -62,7 +62,7 @@ GitHub → **Settings → Branches → Add branch ruleset** (hoặc Branch prote
 
 ## Mốc phát hành
 
-Cuối mỗi tuần (hoặc mỗi mốc trong lộ trình mục 4 của báo cáo) gắn tag trên `main` để giảng viên xem lại đúng phiên bản:
+Cuối mỗi tuần (hoặc mỗi mốc trong lộ trình mục 7.5 của báo cáo) gắn tag trên `main` để giảng viên xem lại đúng phiên bản:
 
 ```powershell
 git tag -a v0.7 -m "Tuần 7: tích hợp đầu-cuối, Playwright E2E"

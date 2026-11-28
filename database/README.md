@@ -51,7 +51,7 @@ Benchmark dùng gomeal_m3_load và kiểm đúng lượng dữ liệu. API MySQL
 
 ## Tài liệu bàn giao
 
-- database/docs/ERD_Specification.md: ERD, từ điển dữ liệu, đối chiếu mục 14.7, ràng buộc và index.
+- database/docs/ERD_Specification.md: ERD, từ điển dữ liệu, đối chiếu mục 3.10, ràng buộc và index.
 - src/mysql-store.js: pool, transaction/CAS, migration và truy vấn chuyên biệt.
 - database/docs/UI-DATA-DECISIONS.md: quyết định giữ MVP của người dùng.
 - database/docs/TEST-RESULTS.md: kết quả thực đo và giới hạn.

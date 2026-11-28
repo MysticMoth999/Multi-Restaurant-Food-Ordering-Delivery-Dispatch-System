@@ -23,4 +23,4 @@
 |---|---|
 | Backend (M2) | [API.md](../backend/docs/API.md) (hợp đồng API), [REQUIREMENTS.md](../backend/docs/REQUIREMENTS.md) (đối chiếu FR/NFR), [M3-CONTRACT.md](../backend/docs/M3-CONTRACT.md) (hợp đồng dữ liệu với CSDL), [AUDIT-M2.md](../backend/docs/AUDIT-M2.md) |
 | CSDL (M3) | [ERD_Specification.md](../database/docs/ERD_Specification.md) (ERD, từ điển dữ liệu, ràng buộc, index), [UI-DATA-DECISIONS.md](../database/docs/UI-DATA-DECISIONS.md) |
-| Giao diện (M1) | Mục 16 của báo cáo; mã ở [../frontend/](../frontend/) |
+| Giao diện (M1) | Mục 4.3 của báo cáo; mã ở [../frontend/](../frontend/) |

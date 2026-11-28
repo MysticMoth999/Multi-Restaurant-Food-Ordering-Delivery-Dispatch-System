@@ -1,6 +1,6 @@
 # Audit phạm vi M2 ngày 18/10/2026
 
-Căn cứ: báo cáo chính của Nhóm 7, mục 3, 5–8 và 15.4–15.6. Đã đối chiếu mã tại thư mục Báo Cáo Cuối Kì/M2 với bản làm việc trước khi sửa: không có khác biệt nội dung.
+Căn cứ: báo cáo chính của Nhóm 7, Chương 7, mục 2.2, 2.3, 2.5 và 4.1.4–4.1.6. Đã đối chiếu mã tại thư mục Báo Cáo Cuối Kì/M2 với bản làm việc trước khi sửa: không có khác biệt nội dung.
 
 ## Kết luận
 
@@ -19,13 +19,13 @@ Bản trước còn thiếu CartController/CartService ở backend. Đã bổ su
 | AdminService | admin-service.js | Thống kê, trạng thái nhà hàng, khóa tài xế và thu hồi lời mời |
 | Controller và phân quyền | app.js | HTTP, token/role, chuyển lỗi; ownership do service kiểm |
 
-RestaurantService và MenuService hiện gộp trong CatalogService; đây là khác cách chia file so với bảng 15.5, không phải thiếu hai nhóm chức năng. Các controller cũng gom trong app.js. Chưa khẳng định khớp từng tên lớp trong thiết kế.
+RestaurantService và MenuService hiện gộp trong CatalogService; đây là khác cách chia file so với bảng ở mục 4.1.5, không phải thiếu hai nhóm chức năng. Các controller cũng gom trong app.js. Chưa khẳng định khớp từng tên lớp trong thiết kế.
 
 ## Sửa sau audit
 
 1. Thêm CartService và API giỏ có xác thực, giữ quote công khai cho khách vãng lai. Test kiểm ownership, CRUD, option, đổi nhà hàng và checkout.
 2. Nhận lời mời phải kiểm số record cập nhật khi giữ tài xế và đổi lời mời; nếu cập nhật có điều kiện thất bại thì báo CONFLICT và hoàn tác. Test tiêm xung đột cho cả hai trường hợp. Đây là xử lý service M2; khóa CSDL thật vẫn do M3 bảo đảm.
-3. Phản hồi chuyển trạng thái bổ sung orderId, previousStatus, currentStatus, updatedAt theo mục 7.3, giữ order để M1 tiếp tục dùng.
+3. Phản hồi chuyển trạng thái bổ sung orderId, previousStatus, currentStatus, updatedAt theo mục 2.5.3, giữ order để M1 tiếp tục dùng.
 
 ## Ranh giới với M3
 
@@ -44,7 +44,7 @@ Báo cáo kiểm thử lần cuối ở TEST-RESULTS.md và test-output.txt. Kh�
 Chạy lại `npm run check`, `npm test`, `npm run test:coverage` trên Node.js 25.1.0: kết quả khớp TEST-RESULTS cũ (19/19, coverage 98,94%). Dò thêm các trường hợp biên ngoài bộ test và sửa:
 
 1. **Tài xế trực tuyến muộn phải chờ 30 giây.** Khi đơn READY_FOR_PICKUP chưa có ai để mời, `retry_at` chặn luôn việc mời tài xế mới bật trực tuyến. Nay `retry_at` chỉ hẹn giờ xóa danh sách đã bỏ qua; tài xế mới (chưa bỏ qua đơn) được mời ngay ở lần tick kế tiếp, mà app gọi ngay sau `PUT /driver/status`.
-2. **Nhà hàng thiếu tọa độ vẫn được điều phối** (khoảng cách tính ra hàng nghìn km). Nay đơn không được mời, hẹn thử lại 30 giây và ghi một dòng hoạt động cho quản trị. Mục 7.4 yêu cầu tọa độ nhà hàng hợp lệ; M3 cần bảo đảm `lat/lng` không rỗng.
+2. **Nhà hàng thiếu tọa độ vẫn được điều phối** (khoảng cách tính ra hàng nghìn km). Nay đơn không được mời, hẹn thử lại 30 giây và ghi một dòng hoạt động cho quản trị. Mục 2.5.4 yêu cầu tọa độ nhà hàng hợp lệ; M3 cần bảo đảm `lat/lng` không rỗng.
 3. **Phiên hết hạn không bao giờ bị xóa.** Nay dọn khi đăng nhập và khi gặp phiên hết hạn.
 4. `package.json`: sửa mô tả bị lỗi mã hóa; `engines` đổi thành `>=24.0.0` vì đã chạy được trên Node 25.1.
 

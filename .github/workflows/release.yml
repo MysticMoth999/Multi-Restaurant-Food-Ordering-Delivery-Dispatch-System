@@ -36,10 +36,13 @@ jobs:
       - name: Tạo GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        # Gắn lại tag (đã có Release) thì chỉ thay file zip, không tạo Release mới.
+        # Ghi chú lấy từ .github/release-notes/<tag>.md nếu có. Gắn lại tag (đã có Release) thì chỉ thay file zip và ghi chú.
         run: |
+          NOTES=".github/release-notes/${GITHUB_REF_NAME}.md"
+          if [ -f "$NOTES" ]; then NOTE_ARGS=(--notes-file "$NOTES"); else NOTE_ARGS=(--generate-notes); fi
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "gomeal-${GITHUB_REF_NAME}.zip" --clobber
+            if [ -f "$NOTES" ]; then gh release edit "$GITHUB_REF_NAME" --notes-file "$NOTES"; fi
           else
-            gh release create "$GITHUB_REF_NAME" "gomeal-${GITHUB_REF_NAME}.zip" --title "GoMeal $GITHUB_REF_NAME" --generate-notes --verify-tag
+            gh release create "$GITHUB_REF_NAME" "gomeal-${GITHUB_REF_NAME}.zip" --title "GoMeal $GITHUB_REF_NAME" "${NOTE_ARGS[@]}" --verify-tag
           fi

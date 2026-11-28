@@ -5,7 +5,8 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   timeout: 90_000,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  // Trên CI thêm reporter github: kịch bản hỏng hiện thành annotation ngay trên commit/PR.
+  reporter: process.env.CI ? [['github'], ['list'], ['html', { open: 'never' }]] : [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://127.0.0.1:3000',
     trace: 'retain-on-failure',

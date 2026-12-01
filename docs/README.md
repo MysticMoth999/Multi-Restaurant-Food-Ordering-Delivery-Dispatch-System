@@ -2,7 +2,8 @@
 
 ## Báo cáo
 
-- [bao-cao/](bao-cao/) — báo cáo đồ án (Word): yêu cầu, use case, thiết kế, kiến trúc, giao diện, kiểm thử.
+- [bao-cao/](bao-cao/) — báo cáo đồ án bản cuối (Word): yêu cầu, use case, thiết kế, kiến trúc, giao diện, kiểm thử, quy trình. Số mục ghi trong các tài liệu của repo theo bản này.
+- [Bản phát hành v1.0](https://github.com/MysticMoth999/Multi-Restaurant-Food-Ordering-Delivery-Dispatch-System/releases/tag/v1.0) — gói mã nguồn và ghi chú phát hành (đã hoàn thiện gì, kết quả kiểm thử).
 
 ## Chạy và vận hành
 

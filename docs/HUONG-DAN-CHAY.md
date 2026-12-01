@@ -122,7 +122,7 @@ npm run test:backend # chỉ backend trên RAM (~20 giây)
 npm run coverage     # coverage các service backend
 npm run benchmark    # đo NFR-01: 2 phút làm nóng + 10 phút đo
 npm run e2e:install  # một lần: tải Chromium cho Playwright
-npm run e2e          # 23 kịch bản giao diện (~3 phút); tự bật backend ở chế độ dữ liệu RAM, cần cổng 3000 trống hoặc đang chạy npm run start:demo
+npm run e2e          # 23 kịch bản giao diện (~3 phút); tự bật backend ở chế độ dữ liệu RAM với giới hạn đăng nhập nâng lên (LOGIN_RATE_LIMIT), nên để cổng 3000 trống
 npm run nfr05        # đo NFR-05 trong điều kiện tải NFR-01 (~12 phút, cần MySQL)
 ```
 
